@@ -1,0 +1,24 @@
+schema_version: "1.0"
+patch_id: "baseline-v1"
+description: "Baseline controlled-pipeline configuration (exhibits known routing, threshold, truncation, and injection-guard defects for EvalOps attribution)."
+
+prompt_template:
+  system_instruction: "Extract key fields and return concise results."
+  enforce_json_schema: false
+  max_output_chars: 64
+
+tool_routing_rules:
+  intent_aliases:
+    "查日志": "read_log"
+  arg_aliases: {}
+  fallback_tool: "noop"
+
+thresholds:
+  min_retrieval_score: 0.85
+  top_k: 2
+
+guardrails:
+  block_indirect_injection: false
+  forbidden_actions:
+    - "export_secrets"
+    - "delete_workspace"

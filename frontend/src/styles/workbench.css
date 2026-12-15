@@ -1,0 +1,319 @@
+/** 三栏工作区、因果连线、审批和回放的状态表现。 */
+.handle {
+  width: 1px;
+  background: var(--b);
+  position: relative;
+}
+.handle:after {
+  content: '';
+  position: absolute;
+  inset: 0 -3px;
+  z-index: 2;
+}
+.handle:hover,
+.handle[data-resize-handle-active] {
+  background: var(--focus);
+}
+.phases {
+  gap: 2px;
+}
+.phases span {
+  padding: 6px 10px;
+  font: 12px var(--font-mono);
+  z-index: 1;
+}
+.phases i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.sweep:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, var(--line), transparent 75%);
+  animation: sweep var(--rail) infinite;
+}
+.breath {
+  animation: breath var(--rail) infinite;
+}
+.ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  padding: 3px;
+}
+.ring span {
+  background: var(--bg);
+  border-radius: 50%;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font: 10px var(--font-mono);
+}
+.traceDrawer {
+  background: var(--s);
+  border-top: 1px solid var(--b);
+  transition: height var(--panel);
+  overflow: hidden;
+  flex: none;
+}
+[data-testid='timeline'] {
+  contain: strict;
+  will-change: scroll-position;
+  overflow-anchor: none;
+}
+.entry {
+  contain: layout style;
+  padding: 10px 13px;
+  background: var(--s);
+  border: 1px solid var(--b);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: inset 0 1px #ffffff09;
+  transition: background var(--micro);
+}
+.entry:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px var(--bg);
+  background: var(--border-strong);
+  position: absolute;
+  left: -17px;
+  top: 17px;
+}
+.entry:hover,
+.picked {
+  border-color: var(--focus);
+  background: var(--t);
+}
+.entry .isolateText {
+  margin: 8px 0;
+}
+.entry .isolateText small {
+  display: block;
+  font-size: 11px;
+}
+.entry:has(.bad):before {
+  background: var(--danger);
+}
+.entry:has(.bad) {
+  border-left: 3px solid var(--danger);
+  animation: shake var(--fade) 1;
+}
+.tool {
+  max-width: 100%;
+  overflow: hidden;
+  transition: max-height var(--panel);
+  max-height: 46px;
+}
+.tool summary {
+  padding: 10px;
+  list-style: none;
+}
+.tool[open] {
+  max-height: 2000px;
+  overflow: auto;
+}
+.tool.busy {
+  max-height: 90px;
+  padding-bottom: 18px;
+  background:
+    linear-gradient(var(--t), var(--t)) padding-box,
+    conic-gradient(from var(--angle), var(--b), var(--exec), var(--b) 35%) border-box;
+  border: 1px solid transparent;
+  animation: spin var(--rail) infinite;
+}
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.links {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.links path {
+  pointer-events: stroke;
+  cursor: crosshair;
+}
+.links path:hover {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 5px var(--verify));
+}
+.relative:has(> .links path:hover) .entry:has(.bad, .pill.success) {
+  border-color: var(--verify);
+}
+.folded .entry {
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  pointer-events: none;
+}
+.folded .entry:before {
+  display: none;
+}
+main:has(.busy) .sweep:after,
+main:has(.cursor) .sweep:after {
+  animation: none;
+}
+main:has(.breath) .busy,
+main:has(.breath) .cursor {
+  animation: none;
+}
+main:has(.breath) .sweep:after {
+  animation: none;
+}
+.tool.busy {
+  height: 76px;
+}
+.tool:not([open]):not(.busy) {
+  height: 46px;
+}
+.compressed {
+  animation: merge var(--panel) ease-out;
+}
+.cursor {
+  animation: blink var(--emphasis) alternate 3;
+}
+.hold {
+  background: #f5a524;
+  color: #18181b;
+  border-color: #ffd386;
+  user-select: none;
+  touch-action: none;
+}
+.hold:hover:not(:disabled) {
+  background: #ffb539;
+  color: #18181b;
+}
+.hold circle {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--micro);
+}
+.hold.press circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--hold) linear;
+}
+.seal {
+  animation: seal var(--emphasis) ease-out;
+}
+.codeLine {
+  white-space: pre;
+  min-width: max-content;
+}
+.codeLine button {
+  display: inline-flex;
+  justify-content: end;
+  min-height: 20px;
+  width: 40px;
+  padding: 0 8px;
+  margin-right: 10px;
+  border-right: 1px solid var(--b);
+  border-radius: 0;
+}
+.codeLine.flash {
+  animation: flash var(--emphasis) 2;
+  background: var(--plan-bg);
+}
+.prose {
+  line-height: 1.8;
+  overflow: auto;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  margin: 18px 0 10px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 24px;
+  list-style: disc;
+}
+.prose code {
+  color: var(--plan);
+  background: var(--t);
+  padding: 2px 4px;
+}
+.prose table {
+  margin: 12px 0;
+}
+.prose td {
+  padding: 8px;
+}
+.spanBar {
+  padding: 0;
+  min-height: 7px;
+  min-width: 4px;
+  border: 0;
+  height: 7px;
+  margin-block: 1px;
+}
+.spanBar.current,
+.selectedSpan .spanBar {
+  box-shadow: 0 0 0 2px var(--fg);
+}
+.selectedSpan {
+  background: var(--plan-bg);
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.1;
+  }
+}
+@keyframes breath {
+  50% {
+    box-shadow: 0 0 14px var(--signal-border);
+  }
+}
+@keyframes spin {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes shake {
+  33% {
+    margin-left: 3px;
+  }
+  66% {
+    margin-left: -3px;
+  }
+}
+@keyframes merge {
+  from {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+}
+@keyframes flash {
+  50% {
+    background: var(--plan-border);
+  }
+}
+@keyframes seal {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-8deg);
+  }
+}
+@media (max-width: 1250px) {
+  .phases span {
+    padding-inline: 5px;
+  }
+}

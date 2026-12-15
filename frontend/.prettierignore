@@ -1,0 +1,6 @@
+src/mocks/artifacts/
+src/mocks/fixtures/*.jsonl
+src/mocks/fixtures/*.yaml
+src/mocks/fixtures/*.md
+dist/
+.cache/

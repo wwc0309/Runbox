@@ -1,0 +1,178 @@
+/** 石墨控制台色板。将所有前景和边框从同一语义色派生。 */
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface-1: #111317;
+  --surface-2: #16191e;
+  --surface-3: #1c2026;
+  --border: #23272e;
+  --border-strong: #2f343c;
+  --text-1: #ecedee;
+  --text-2: #a1a7b0;
+  --text-3: #6b7280;
+  --signal: #f5a524;
+  --focus: #7aa2ff;
+  --plan: #a78bfa;
+  --workspace: #60a5fa;
+  --exec: #22d3ee;
+  --skill: #818cf8;
+  --audit: #fbbf24;
+  --verify: #34d399;
+  --mcp: #f472b6;
+  --success: #22c55e;
+  --danger: #f43f5e;
+  --muted: #71717a;
+  --untrusted: #fb923c;
+  --primary: #ecedee;
+  --primary-fg: #111317;
+  --primary-hover: #fff;
+  --s: var(--surface-1);
+  --t: var(--surface-2);
+  --u: var(--surface-3);
+  --b: var(--border);
+  --dim: var(--text-2);
+  --fg: var(--text-1);
+  --space: 16px;
+}
+:root.light {
+  color-scheme: light;
+  --primary: #18181b;
+  --primary-fg: #fafafa;
+  --primary-hover: #303038;
+  --bg: #fafaf9;
+  --surface-1: #fff;
+  --surface-2: #f4f4f2;
+  --surface-3: #ecece9;
+  --border: #e4e4e0;
+  --border-strong: #d4d4cf;
+  --text-1: #18181b;
+  --text-2: #52525b;
+  --text-3: #8a8a93;
+  --signal: #d98a06;
+  --focus: #3b6cf6;
+  --plan: #6d28d9;
+  --workspace: #1d4ed8;
+  --exec: #0e6779;
+  --skill: #4338ca;
+  --audit: #854d0e;
+  --verify: #047857;
+  --mcp: #be185d;
+  --success: #166534;
+  --danger: #be123c;
+  --muted: #52525b;
+  --untrusted: #9a3412;
+}
+:root.compact {
+  --space: 10px;
+}
+:root,
+.light {
+  --plan-fg: var(--plan);
+  --plan-bg: color-mix(in srgb, var(--plan) 12%, transparent);
+  --plan-border: color-mix(in srgb, var(--plan) 30%, transparent);
+  --workspace-fg: var(--workspace);
+  --workspace-bg: color-mix(in srgb, var(--workspace) 12%, transparent);
+  --workspace-border: color-mix(in srgb, var(--workspace) 30%, transparent);
+  --exec-fg: var(--exec);
+  --exec-bg: color-mix(in srgb, var(--exec) 12%, transparent);
+  --exec-border: color-mix(in srgb, var(--exec) 30%, transparent);
+  --skill-fg: var(--skill);
+  --skill-bg: color-mix(in srgb, var(--skill) 12%, transparent);
+  --skill-border: color-mix(in srgb, var(--skill) 30%, transparent);
+  --audit-fg: var(--audit);
+  --audit-bg: color-mix(in srgb, var(--audit) 12%, transparent);
+  --audit-border: color-mix(in srgb, var(--audit) 30%, transparent);
+  --verify-fg: var(--verify);
+  --verify-bg: color-mix(in srgb, var(--verify) 12%, transparent);
+  --verify-border: color-mix(in srgb, var(--verify) 30%, transparent);
+  --mcp-fg: var(--mcp);
+  --mcp-bg: color-mix(in srgb, var(--mcp) 12%, transparent);
+  --mcp-border: color-mix(in srgb, var(--mcp) 30%, transparent);
+  --success-fg: var(--success);
+  --success-bg: color-mix(in srgb, var(--success) 12%, transparent);
+  --success-border: color-mix(in srgb, var(--success) 30%, transparent);
+  --danger-fg: var(--danger);
+  --danger-bg: color-mix(in srgb, var(--danger) 12%, transparent);
+  --danger-border: color-mix(in srgb, var(--danger) 30%, transparent);
+  --muted-fg: var(--dim);
+  --muted-bg: color-mix(in srgb, var(--muted) 12%, transparent);
+  --muted-border: color-mix(in srgb, var(--muted) 30%, transparent);
+  --untrusted-fg: var(--untrusted);
+  --untrusted-bg: color-mix(in srgb, var(--untrusted) 12%, transparent);
+  --untrusted-border: color-mix(in srgb, var(--untrusted) 30%, transparent);
+  --signal-fg: var(--audit);
+  --signal-bg: color-mix(in srgb, var(--signal) 12%, transparent);
+  --signal-border: color-mix(in srgb, var(--signal) 30%, transparent);
+}
+.plan {
+  --c: var(--plan-fg);
+  --wash: var(--plan-bg);
+  --line: var(--plan-border);
+  color: var(--c);
+}
+.workspace {
+  --c: var(--workspace-fg);
+  --wash: var(--workspace-bg);
+  --line: var(--workspace-border);
+  color: var(--c);
+}
+.exec {
+  --c: var(--exec-fg);
+  --wash: var(--exec-bg);
+  --line: var(--exec-border);
+  color: var(--c);
+}
+.skill {
+  --c: var(--skill-fg);
+  --wash: var(--skill-bg);
+  --line: var(--skill-border);
+  color: var(--c);
+}
+.audit {
+  --c: var(--audit-fg);
+  --wash: var(--audit-bg);
+  --line: var(--audit-border);
+  color: var(--c);
+}
+.verify {
+  --c: var(--verify-fg);
+  --wash: var(--verify-bg);
+  --line: var(--verify-border);
+  color: var(--c);
+}
+.mcp {
+  --c: var(--mcp-fg);
+  --wash: var(--mcp-bg);
+  --line: var(--mcp-border);
+  color: var(--c);
+}
+.success {
+  --c: var(--success-fg);
+  --wash: var(--success-bg);
+  --line: var(--success-border);
+  color: var(--c);
+}
+.danger {
+  --c: var(--danger-fg);
+  --wash: var(--danger-bg);
+  --line: var(--danger-border);
+  color: var(--c);
+}
+.muted {
+  --c: var(--muted-fg);
+  --wash: var(--muted-bg);
+  --line: var(--muted-border);
+  color: var(--c);
+}
+.untrusted {
+  --c: var(--untrusted-fg);
+  --wash: var(--untrusted-bg);
+  --line: var(--untrusted-border);
+  color: var(--c);
+}
+.signal {
+  --c: var(--signal-fg);
+  --wash: var(--signal-bg);
+  --line: var(--signal-border);
+  color: var(--c);
+}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.venv311/
+.venv312/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Databases & runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+.runbox/
+outputs/
+artifacts/
+
+# Testing & tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# S2-0G: all local environments and SQLite sidecars
+.venv*/
+*.sqlite*
+*.db-*
+# 本地原始调试日志、未脱敏截图与阶段性验证过程文件保留在本地磁盘（不入开源库）
+evidence/
+

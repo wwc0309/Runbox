@@ -1,0 +1,4 @@
+src/mocks/artifacts/* -text
+src/mocks/fixtures/*.jsonl -text
+src/mocks/fixtures/*.yaml -text
+src/mocks/fixtures/*.md -text
